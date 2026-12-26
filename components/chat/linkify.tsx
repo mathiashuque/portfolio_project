@@ -13,7 +13,7 @@ export function renderWithLinks(text: string) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline text-blue-400 hover:text-blue-300 break-all"
+          className="underline text-accent-ink hover:no-underline break-all"
         >
           {part}
         </a>

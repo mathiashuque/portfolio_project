@@ -45,7 +45,7 @@ function TimelineRow({
   });
 
   return (
-    <motion.div ref={ref} style={{ y }} data-timeline-item>
+    <motion.div ref={ref} style={{ y }}>
       <ExperienceItem exp={exp} active={active} />
     </motion.div>
   );
@@ -66,7 +66,7 @@ export default function ExperienceTimeline({
   return (
     <div className="relative max-w-3xl mx-auto">
       {/* Continuous vertical line */}
-      <div className="absolute left-4 top-0 bottom-0 w-px bg-zinc-200 dark:bg-zinc-800" />
+      <div className="absolute left-4 top-0 bottom-0 w-px bg-border/15" />
 
       <div className="space-y-24">
         {experiences.map((exp, index) => (

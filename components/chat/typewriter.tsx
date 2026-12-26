@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 type TypewriterProps = {
   text: string;
@@ -22,6 +22,7 @@ export default function Typewriter({
   const iRef = useRef(0);
   const timerRef = useRef<number | null>(null);
   const doneRef = useRef(false);
+  const reducedMotion = useReducedMotion();
 
   // ✅ keep the latest onDone without retriggering the typing effect
   const onDoneRef = useRef(onDone);
@@ -44,6 +45,12 @@ export default function Typewriter({
 
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setShown(text);
+      return;
+    }
+
+    if (reducedMotion) {
+      setShown(text);
+      onDoneRef.current?.();
       return;
     }
 
@@ -78,7 +85,7 @@ export default function Typewriter({
         timerRef.current = null;
       }
     };
-  }, [start, text, stepMs]); // ✅ removed onDone
+  }, [start, text, stepMs, reducedMotion]); // ✅ removed onDone
 
   const isDone = shown.length >= text.length;
 
@@ -91,7 +98,7 @@ export default function Typewriter({
         {start && !isDone && (
           <motion.span
             aria-hidden="true"
-            className="inline-block w-0.5 h-[1.05em] bg-white/70 align-[-0.12em] ml-2 rounded-sm"
+            className="inline-block w-0.5 h-[1.05em] bg-text/70 align-[-0.12em] ml-2 rounded-sm"
             animate={{ opacity: [1, 1, 0, 0] }}
             transition={{
               duration: 1.1,

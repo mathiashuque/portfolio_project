@@ -1,10 +1,10 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Image from "next/image";
-import { cn } from "@/lib/cn";
-
+import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Project } from "./types";
+import type { Project } from "./types";
 
 export default function ProjectTile({ project }: { project: Project }) {
   const t = useTranslations("Projects");
@@ -12,67 +12,42 @@ export default function ProjectTile({ project }: { project: Project }) {
   return (
     <a
       href={project.link}
-      target={project.link.startsWith("http") ? "_blank" : undefined}
-      rel={project.link.startsWith("http") ? "noopener noreferrer" : undefined}
-      className={cn(
-        "group relative block w-full overflow-hidden rounded-2xl",
-        "aspect-4/3",
-        "border border-border/10 bg-panel",
-        "transition-transform duration-300 hover:-translate-y-1",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60",
-      )}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ "--tile": project.color } as CSSProperties}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/10 bg-panel transition duration-300 hover:-translate-y-1.5 hover:border-(--tile) hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
-      <Image
-        src={project.image}
-        alt={project.name}
-        fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 33vw"
-        className={cn(
-          "absolute inset-0 object-cover",
-          "transition-transform duration-500 group-hover:scale-[1.03]",
-        )}
-      />
-
-      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-        <div className="absolute inset-0 bg-[radial-gradient(500px_circle_at_30%_-10%,rgba(56,189,248,0.18),transparent_55%)]" />
-      </div>
-
-      <div
-        className={cn(
-          "absolute inset-x-0 bottom-0 p-4",
-          "bg-linear-to-t from-black/70 via-black/30 to-transparent",
-        )}
-      >
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white">
-              {project.name}
-            </p>
-
-            <p className="text-xs text-white/70 line-clamp-2">
-              {t(project.descriptionKey)}
-            </p>
-          </div>
-
-          <span
-            className={cn(
-              "shrink-0 rounded-full border border-white/15 bg-white/10 px-3 py-1",
-              "text-[11px] font-medium text-white/85",
-              "opacity-90 transition-opacity group-hover:opacity-100",
-            )}
-          >
-            {t("view")} →
-          </span>
+      {/* The screenshot peeks out of its color, and rises on hover. */}
+      <div className="overflow-hidden bg-(--tile) px-6 pt-6 sm:px-8 sm:pt-8">
+        <div className="relative aspect-video translate-y-3 overflow-hidden rounded-t-lg shadow-2xl transition-transform duration-500 ease-out group-hover:translate-y-0">
+          <Image
+            src={project.image}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-top"
+          />
         </div>
       </div>
 
-      <div
-        className={cn(
-          "pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300",
-          "group-hover:opacity-100",
-          "ring-1 ring-inset ring-accent/15",
-        )}
-      />
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="flex items-center justify-between gap-3 text-2xl font-bold tracking-tight text-text">
+          {project.name}
+          <span className="sr-only">({t("view")})</span>
+          <ArrowUpRight
+            aria-hidden="true"
+            className="h-6 w-6 shrink-0 text-muted/60 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+          />
+        </h3>
+
+        <p className="mt-2 text-base leading-normal text-muted/85">
+          {t(project.descriptionKey)}
+        </p>
+
+        <p className="mt-auto pt-4 text-sm font-medium text-muted/75">
+          {project.tech.join(" · ")}
+        </p>
+      </div>
     </a>
   );
 }

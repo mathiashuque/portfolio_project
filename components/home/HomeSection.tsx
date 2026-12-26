@@ -40,10 +40,9 @@ export default function HomeSection() {
     <section
       id="home"
       className="
-        bg-bg text-text
+        text-text
         flex flex-col
-        lg:pt-5
-        min-h-dvh snap-start snap-always
+        min-h-[calc(100dvh-var(--nav-h,4.5rem))]
         overflow-x-hidden
         scroll-mt-32
         mb-10
@@ -52,12 +51,12 @@ export default function HomeSection() {
       "
     >
       {/* Hero */}
-      <Reveal duration={1} offset={50}>
+      <Reveal className="my-auto py-4" duration={1} offset={50}>
         <Hero constraintsRef={constraintsRef} dragKey={dragKey} />
       </Reveal>
 
       {/* Marquee */}
-      <Reveal className="mt-5" duration={0.9} delay={0.1} axis="x">
+      <Reveal className="mb-6" duration={0.9} delay={0.1} axis="x">
         <TraitsMarquee />
       </Reveal>
     </section>

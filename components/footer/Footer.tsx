@@ -7,13 +7,13 @@ export default function Footer() {
   const iconClass = "text-muted hover:text-text transition";
 
   return (
-    <footer className="snap-start snap-always py-14 bg-panel text-text border-t border-border/10">
+    <footer className="py-14 bg-panel text-text border-t border-border/10">
       <div className="mx-auto max-w-5xl px-4 text-center">
         {/* Name */}
-        <h3 className="text-lg font-semibold">Mathias Huque</h3>
+        <h3 className="text-2xl font-bold">Mathias Huque</h3>
 
         {/* Subtitle */}
-        <p className="mx-auto mt-2 max-w-xl text-sm text-muted">
+        <p className="mx-auto mt-2 max-w-xl text-base text-muted">
           {t("subtitle")}
         </p>
 
@@ -45,10 +45,10 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div className="my-8 h-px w-full bg-border" />
+        <div className="my-8 h-px w-full bg-border/10" />
 
         {/* Copyright */}
-        <p className="text-xs text-faint">{t("credits")}</p>
+        <p className="text-sm text-faint">{t("credits")}</p>
       </div>
     </footer>
   );

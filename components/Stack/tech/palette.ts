@@ -69,3 +69,19 @@ export const palette = {
   mongodb: entry(["text-green-400", "border-green-500/60", "34, 197, 94"]),
   "sql server": entry(["text-red-400", "border-red-500/60", "239, 68, 68"]),
 } as const satisfies Record<TechColor, PaletteEntry>;
+
+const DARKEN_ON_LIGHT = "brightness-0 dark:brightness-100";
+const BRIGHTEN_ON_DARK = "dark:brightness-200";
+
+/** Fixes for logos whose own color disappears on one of the two themes. */
+export const logoFilter: Partial<Record<TechColor, string>> = {
+  express: DARKEN_ON_LIGHT,
+  aws: DARKEN_ON_LIGHT,
+  github: "dark:invert",
+  mongoose: BRIGHTEN_ON_DARK,
+  mysql: BRIGHTEN_ON_DARK,
+  java: BRIGHTEN_ON_DARK,
+  "sql server": BRIGHTEN_ON_DARK,
+  cypress: "dark:brightness-0 dark:invert",
+  jasmine: BRIGHTEN_ON_DARK,
+};

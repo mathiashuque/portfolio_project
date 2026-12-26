@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
+import OrangeFrame from "@/components/OrangeFrame";
 
 type DragBadgeProps = {
   dragKey: number;
@@ -26,13 +27,9 @@ export default function DragBadge({ dragKey, constraintsRef }: DragBadgeProps) {
         style={{ touchAction: "none" }}
         initial={{ x: 0, y: 0 }}
       >
-        <div className="relative rounded-md border border-border bg-bg px-6 sm:px-5 py-3 text-sm sm:text-base font-medium animate-fade-down animate-duration-1000 whitespace-nowrap">
+        <OrangeFrame className="animate-fade-down animate-duration-1000 bg-bg px-6 py-3 text-base font-medium sm:px-5 sm:text-lg">
           {t("badge")}
-          <span className="absolute -left-1.5 -top-1.5 h-3 w-3 bg-accent border border-border rounded-xs" />
-          <span className="absolute -right-1.5 -top-1.5 h-3 w-3 bg-accent border border-border rounded-xs" />
-          <span className="absolute -left-1.5 -bottom-1.5 h-3 w-3 bg-accent border border-border rounded-xs" />
-          <span className="absolute -right-1.5 -bottom-1.5 h-3 w-3 bg-accent border border-border rounded-xs" />
-        </div>
+        </OrangeFrame>
       </motion.div>
     </div>
   );

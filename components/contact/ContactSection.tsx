@@ -4,6 +4,7 @@ import React from "react";
 import { Github, Linkedin } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Reveal from "@/components/Reveal";
+import SectionHeader from "@/components/SectionHeader";
 import { SITE } from "@/lib/site";
 import ContactLinks from "./ContactLinks";
 import ContactForm from "./ContactForm";
@@ -32,27 +33,22 @@ export default function ContactSection() {
     <section
       id="contact"
       className="
-        relative min-h-dvh snap-start snap-always overflow-hidden scroll-mt-32
+        relative flex min-h-[calc(100dvh-7rem)] items-center overflow-hidden scroll-mt-28
         max-w-7xl 2xl:max-w-360 mx-auto px-6
-        pb-16
+        pt-3 pb-16
       "
     >
       <div className="absolute inset-0 -z-10 bg-linear-to-b from-bg via-bg to-bg-elev" />
       <NetworkPattern />
 
       <div className="w-full">
-        <Reveal className="text-center" duration={0.9} offset={50}>
-          <p className="text-xs font-semibold tracking-[0.22em] text-faint/90">
-            {t("kicker")}
-          </p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-text sm:text-4xl">
-            {t("title")}
-          </h2>
+        <Reveal duration={0.9} offset={50}>
+          <SectionHeader title={t("title")} />
         </Reveal>
 
         <Reveal
           delay={0.15}
-          className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-2 lg:items-stretch"
+          className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-stretch"
         >
           <ContactLinks links={links} />
           <ContactForm />

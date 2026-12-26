@@ -13,7 +13,7 @@ import { useTranslations } from "next-intl";
 export function ChatBackdrop({ onClose }: { onClose: () => void }) {
   return (
     <motion.div
-      className="fixed inset-0 z-60 bg-white/5 backdrop-blur-sm"
+      className="fixed inset-0 z-60 bg-slate-950/40 backdrop-blur-sm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -45,7 +45,7 @@ export function ChatPanel({
           relative
           w-[min(640px,92vw)] h-[min(85vh,800px)]
           flex flex-col overflow-hidden
-          rounded-2xl border border-white/10 bg-zinc-950 text-white
+          rounded-2xl border border-border/15 bg-bg text-text
           shadow-2xl shadow-black/40
         "
         role="dialog"
@@ -71,18 +71,18 @@ export function ChatHeader({
   const t = useTranslations("ChatWidget");
 
   return (
-    <div className="flex items-start justify-between gap-3 border-b border-white/10 bg-zinc-950/80 px-4 py-3 backdrop-blur">
+    <div className="flex items-start justify-between gap-3 border-b border-border/15 bg-bg/80 px-4 py-3 backdrop-blur">
       <div className="min-w-0">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-white/80" />
+          <Sparkles className="h-4 w-4 text-text/85" />
           <p className="truncate text-base font-semibold">{title}</p>
         </div>
-        <p className="mt-0.5 line-clamp-2 text-xs text-white/60">{subtitle}</p>
+        <p className="mt-0.5 line-clamp-2 text-sm text-muted/80">{subtitle}</p>
       </div>
       <button
         type="button"
         onClick={onClose}
-        className="rounded-lg p-1 text-white/70 transition hover:bg-white/5 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/20"
+        className="rounded-lg p-1 text-muted transition hover:bg-border/10 hover:text-text focus:outline-none focus:ring-2 focus:ring-accent/50"
         aria-label={t("aria.close")}
       >
         <X className="h-4 w-4" />
@@ -113,9 +113,9 @@ export function ScrollToBottomButton({
           className="
             absolute left-1/2 -translate-x-1/2
             bottom-28 z-20
-            w-fit rounded-full border border-white/10
-            bg-white/10 px-5 py-2.5 text-sm font-medium text-white
-            shadow-xl backdrop-blur hover:bg-white/15
+            w-fit rounded-full border border-border/15
+            bg-panel px-5 py-2.5 text-base font-medium text-text
+            shadow-xl backdrop-blur hover:bg-border/15
           "
           aria-label={t("aria.scrollLatest")}
         >

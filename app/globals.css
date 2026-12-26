@@ -3,25 +3,36 @@
 @import "../styles/theme.css";
 @import "tailwindcss";
 
-@theme {
-  /* The system font stack Tailwind ships by default (`-apple-system`,
-     `Segoe UI`, `Roboto`, `Noto Sans`, `Arial`, ...) isn't installed on every
-     OS. When none of those names resolve, some browsers fall back to a
-     "last resort" font with broken space-glyph metrics, inflating every
-     inter-word gap. Geist is self-hosted via next/font, so it always loads
-     regardless of what's installed on the visitor's system. */
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+@theme inline {
+  /* Self-hosted through next/font, so it loads regardless of what is installed
+     on the visitor's system. */
+  --font-sans: var(--font-stix), ui-serif, Georgia, serif;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 body {
   position: relative;
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Set here and not on <html>: next/font defines --font-stix on <body>. */
+  font-family: var(--font-stix), ui-serif, Georgia, serif;
 }
 
 @layer base {
+  html {
+    cursor: var(--cursor);
+  }
+
+  a,
+  button:enabled,
+  label[for] {
+    cursor: var(--cursor-link);
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+
   /* Only elements that actually use theme-driven colors need to transition
      between light/dark — scoping away from `*` avoids the browser evaluating
      this on every node (inputs, SVG icons inside Framer Motion, etc.). */
@@ -40,15 +51,6 @@ body {
 html {
   position: relative;
   scroll-behavior: smooth;
-}
-
-html.section-snap-animating {
-  scroll-behavior: auto;
-}
-
-html.section-snap-animating,
-html.section-snap-free-scrolling {
-  scroll-snap-type: none;
 }
 
 /* Marquee */
@@ -82,62 +84,7 @@ html.section-snap-free-scrolling {
   }
 }
 
-/* About: entrada del panel y progreso del tab activo */
-
-@keyframes fadeSlide {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes aboutTabTrackFill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Chrome, Edge, Safari */
-.chat-scroll::-webkit-scrollbar {
-  width: 8px;
-}
-
-.chat-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.28),
-    rgba(255, 255, 255, 0.12)
-  );
-  border-radius: 999px;
-}
-
-.chat-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-}
-
-.chat-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.32);
-}
-
-/* Firefox */
 .chat-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
-}
-
-.chat-scroll::-webkit-scrollbar {
-  width: 6px;
-  opacity: 0;
-}
-
-.chat-scroll:hover::-webkit-scrollbar {
-  opacity: 1;
+  scrollbar-color: rgb(var(--border) / 0.25) transparent;
 }

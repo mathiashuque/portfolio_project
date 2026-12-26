@@ -33,7 +33,7 @@ export function ChatMessages({
 
       {loading && (
         <div className="flex justify-start">
-          <div className="rounded-2xl rounded-bl-md bg-white/5 px-4 py-2.5">
+          <div className="rounded-2xl rounded-bl-md bg-panel px-4 py-2.5">
             <TypingIndicator />
           </div>
         </div>
