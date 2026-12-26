@@ -5,8 +5,6 @@ export const ENV = {
   openaiApiKey: "OPENAI_API_KEY",
   openaiModel: "OPENAI_MODEL",
   resendApiKey: "RESEND_API_KEY",
-  upstashRedisRestToken: "UPSTASH_REDIS_REST_TOKEN",
-  upstashRedisRestUrl: "UPSTASH_REDIS_REST_URL",
 } as const;
 
 export type EnvName = (typeof ENV)[keyof typeof ENV];

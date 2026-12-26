@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { runWorkflow } from "./Agent";
-import { clampToLast3Pairs, type StoredMsg } from "./history";
+import { parseHistory } from "./history";
 import { getClientIp } from "@/lib/serverSecurity";
 import {
   CHAT_IP_MESSAGE_LIMIT,
@@ -10,8 +10,6 @@ import {
   MAX_MESSAGE_CHARS,
 } from "@/lib/chat";
 import { rateLimit } from "@/lib/rateLimit";
-import { getRedis, REDIS_TIMEOUT_MS } from "@/lib/redis";
-import { withTimeout } from "@/lib/timeout";
 
 const SID_COOKIE = "chat_sid_v2";
 const SID_MAX_AGE_SECONDS = 60 * 60 * 24;
@@ -32,19 +30,6 @@ function setSIDCookie(res: NextResponse, sid: string) {
   });
 }
 
-function redisUnavailableResponse(label: string, error: unknown) {
-  const message = error instanceof Error ? error.message : String(error);
-  console.error(`[chatbot] Redis ${label} failed. ${message}`);
-
-  return NextResponse.json(
-    {
-      error: "redis_unavailable",
-      message: "Chatbot storage is temporarily unavailable. Try again later.",
-    },
-    { status: 503 },
-  );
-}
-
 function rateLimited(sid: string, isNew: boolean, retryAfter: number) {
   const out = NextResponse.json(
     { error: "rate_limited" },
@@ -52,23 +37,6 @@ function rateLimited(sid: string, isNew: boolean, retryAfter: number) {
   );
   if (isNew) setSIDCookie(out, sid);
   return out;
-}
-
-async function loadHistory(historyKey: string): Promise<StoredMsg[]> {
-  const stored = await withTimeout(
-    getRedis().get<StoredMsg[]>(historyKey),
-    "redis.get",
-    REDIS_TIMEOUT_MS,
-  );
-  return stored ?? [];
-}
-
-async function saveHistory(historyKey: string, history: StoredMsg[]) {
-  await withTimeout(
-    getRedis().set(historyKey, history, { ex: 60 * 60 * 24 }),
-    "redis.set",
-    REDIS_TIMEOUT_MS,
-  );
 }
 
 export async function POST(req: NextRequest) {
@@ -101,51 +69,32 @@ export async function POST(req: NextRequest) {
     const { sid, isNew } = getSID(req);
 
     const ipKey = `rl:ip:${encodeURIComponent(ip)}`;
-    const ipLimit = await rateLimit(
+    const ipLimit = rateLimit(
       ipKey,
       CHAT_IP_MESSAGE_LIMIT,
       CHAT_RATE_LIMIT_WINDOW_SECONDS,
-      "redis.ipRateLimit",
     );
 
     if (!ipLimit.allowed) return rateLimited(sid, isNew, ipLimit.retryAfter);
 
-    const sidLimit = await rateLimit(
+    const sidLimit = rateLimit(
       `rl:sid:${sid}`,
       CHAT_SESSION_MESSAGE_LIMIT,
       CHAT_RATE_LIMIT_WINDOW_SECONDS,
-      "redis.sidRateLimit",
     );
 
     if (!sidLimit.allowed) return rateLimited(sid, isNew, sidLimit.retryAfter);
 
-    // 3) LOAD HISTORY (per session)
-    const historyKey = `chat:sid:${sid}`;
-    const history = await loadHistory(historyKey);
-
-    // 4) RUN WITH MEMORY
+    // 3) RUN WITH MEMORY (last 3 Q&A pairs, sent by the client)
     const { answer } = await runWorkflow({
       input_as_text: input,
-      history,
+      history: parseHistory(body.history),
     });
-
-    // 6) SAVE UPDATED HISTORY (last 3 Q&A pairs)
-    const nextHistory = clampToLast3Pairs([
-      ...history,
-      { role: "user", content: input },
-      { role: "assistant", content: answer },
-    ]);
-
-    await saveHistory(historyKey, nextHistory);
 
     const out = NextResponse.json({ answer });
     if (isNew) setSIDCookie(out, sid);
     return out;
   } catch (error) {
-    if (error instanceof Error && error.message.startsWith("redis.")) {
-      return redisUnavailableResponse("operation", error);
-    }
-
     console.error("Chatbot error:", error);
     return NextResponse.json(
       { error: "Internal server error" },
