@@ -31,7 +31,6 @@ jobs:
         service:
           - openai
           - resend
-          - redis
 
     env:
       HEALTHCHECK_TOKEN: ${{ secrets.HEALTHCHECK_TOKEN }}

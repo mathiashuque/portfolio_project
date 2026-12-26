@@ -47,7 +47,9 @@ describe("requestChatReply", () => {
   it("posts the message to /api/chatbot", async () => {
     const fetchMock = mockFetch(jsonResponse(200, { answer: "ok" }));
 
-    await requestChatReply("que proyectos tenes?");
+    const history = [{ role: "user" as const, content: "hola" }];
+
+    await requestChatReply("que proyectos tenes?", history);
 
     const [url, init] = fetchMock.mock.calls[0] as unknown as [
       string,
@@ -57,6 +59,7 @@ describe("requestChatReply", () => {
     expect(init.method).toBe("POST");
     expect(JSON.parse(String(init.body))).toEqual({
       message: "que proyectos tenes?",
+      history,
     });
   });
 

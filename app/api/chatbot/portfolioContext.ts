@@ -85,7 +85,7 @@ No public deployment or public source repository yet
 
 Portfolio Website — built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4
 Bilingual (English/Spanish) via next-intl, animations with Framer Motion
-Includes this AI chat assistant (OpenAI Agents SDK) with rate limiting and conversation history backed by Upstash Redis, and a contact form powered by Resend
+Includes this AI chat assistant (OpenAI Agents SDK) with rate limiting, and a contact form powered by Resend
 Fast, responsive UI with clean structure
 Showcases projects, experience, and contact information
 Live https://www.mathiashuque.dev
