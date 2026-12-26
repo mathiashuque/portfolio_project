@@ -24,7 +24,7 @@ export default function ProjectTile({ project }: { project: Project }) {
             src={project.image}
             alt=""
             fill
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover object-top"
           />
         </div>

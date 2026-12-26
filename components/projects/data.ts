@@ -50,14 +50,6 @@ export const PROJECTS: Project[] = [
     image: "/projects/mypdf.webp",
   },
   {
-    name: "Interview Forge",
-    color: "#b45309",
-    descriptionKey: "interviewForge",
-    tech: ["React", "Tailwind", "TypeScript"],
-    link: "https://interview-forge.mathiashuque.dev/",
-    image: "/projects/interview-forge.webp",
-  },
-  {
     name: "ML Playground",
     color: "#0369a1",
     descriptionKey: "mlPlayground",
