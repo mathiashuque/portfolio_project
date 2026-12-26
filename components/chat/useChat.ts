@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { clampToLast3Pairs, type StoredMsg } from "@/app/api/chatbot/history";
 import { requestChatReply } from "./api";
 import { uid, type ChatMessage, type ChatRole } from "./types";
 
@@ -20,6 +21,8 @@ export function useChat({ greeting }: { greeting: string }) {
   );
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  /** Solo los intercambios respondidos: es la memoria que viaja al servidor. */
+  const historyRef = useRef<StoredMsg[]>([]);
 
   /** Hay una respuesta del asistente que todavía se está "tipeando". */
   const assistantTyping = useMemo(
@@ -59,10 +62,16 @@ export function useChat({ greeting }: { greeting: string }) {
       setLoading(true);
 
       try {
-        const reply = await requestChatReply(trimmed);
+        const reply = await requestChatReply(trimmed, historyRef.current);
 
-        if (reply.kind === "answer") append("assistant", reply.text);
-        else if (reply.kind === "empty")
+        if (reply.kind === "answer") {
+          historyRef.current = clampToLast3Pairs([
+            ...historyRef.current,
+            { role: "user", content: trimmed },
+            { role: "assistant", content: reply.text },
+          ]);
+          append("assistant", reply.text);
+        } else if (reply.kind === "empty")
           append("assistant", t("errors.noResponse"));
         else if (reply.kind === "rate_limited")
           append("assistant", t("rateLimit"));

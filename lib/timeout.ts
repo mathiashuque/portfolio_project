@@ -3,7 +3,7 @@
  *
  * Cualquier fallo (timeout o error propio de `work`) se reetiqueta como
  * `${label} failed: ...` para que quien llama pueda distinguir el origen
- * —por ejemplo `error.message.startsWith("redis.")`— sin inspeccionar la causa.
+ * —por ejemplo `error.message.startsWith("openai.")`— sin inspeccionar la causa.
  */
 export async function withTimeout<T>(
   work: Promise<T>,

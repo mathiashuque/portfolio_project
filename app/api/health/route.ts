@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ENV, readEnv, type EnvName } from "@/lib/env";
-import { getRedis } from "@/lib/redis";
 import { tokensEqual } from "@/lib/serverSecurity";
 import { withTimeout } from "@/lib/timeout";
 
 export const dynamic = "force-dynamic";
 
-type ServiceName = "redis" | "openai" | "resend";
+type ServiceName = "openai" | "resend";
 type HealthStatus = "ok" | "missing_env" | "error";
 
 type ServiceHealth = {
@@ -15,7 +14,7 @@ type ServiceHealth = {
   message?: string;
 };
 
-const SERVICES: ServiceName[] = ["redis", "openai", "resend"];
+const SERVICES: ServiceName[] = ["openai", "resend"];
 const CHECK_TIMEOUT_MS = 5_000;
 
 function json(status: number, body: unknown) {
@@ -69,17 +68,6 @@ function missingEnv(names: EnvName[]): ServiceHealth {
   };
 }
 
-async function checkRedis(): Promise<ServiceHealth> {
-  const requiredEnv = [ENV.upstashRedisRestUrl, ENV.upstashRedisRestToken];
-  if (requiredEnv.some((name) => !readEnv(name))) {
-    return missingEnv(requiredEnv);
-  }
-
-  return measure("redis", async () => {
-    await withTimeout(getRedis().ping(), "redis.ping", CHECK_TIMEOUT_MS);
-  });
-}
-
 async function checkOpenAI(): Promise<ServiceHealth> {
   const apiKey = readEnv(ENV.openaiApiKey);
   if (!apiKey) {
@@ -129,7 +117,6 @@ async function checkResend(): Promise<ServiceHealth> {
 }
 
 async function runCheck(service: ServiceName): Promise<ServiceHealth> {
-  if (service === "redis") return checkRedis();
   if (service === "openai") return checkOpenAI();
   return checkResend();
 }
