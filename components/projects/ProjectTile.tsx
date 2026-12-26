@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { cn } from "./cn";
+import { cn } from "@/lib/cn";
 
 import { useTranslations } from "next-intl";
 import { Project } from "./types";
@@ -12,6 +12,8 @@ export default function ProjectTile({ project }: { project: Project }) {
   return (
     <a
       href={project.link}
+      target={project.link.startsWith("http") ? "_blank" : undefined}
+      rel={project.link.startsWith("http") ? "noopener noreferrer" : undefined}
       className={cn(
         "group relative block w-full overflow-hidden rounded-2xl",
         "aspect-4/3",
@@ -24,7 +26,6 @@ export default function ProjectTile({ project }: { project: Project }) {
         src={project.image}
         alt={project.name}
         fill
-        loading="eager"
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 33vw"
         className={cn(
           "absolute inset-0 object-cover",

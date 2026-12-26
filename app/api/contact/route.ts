@@ -1,6 +1,8 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { ENV, readEnv } from "@/lib/env";
+import { rateLimit } from "@/lib/rateLimit";
+import { getClientIp, sanitizeEmailHeaderValue } from "@/lib/serverSecurity";
 import { SITE } from "@/lib/site";
 
 type ContactPayload = {
@@ -14,10 +16,8 @@ const MAX_NAME = 80;
 const MAX_EMAIL = 254;
 const MAX_MESSAGE = 4000;
 
-// Basic burst protection (best-effort; resets on cold start)
-const RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
+const RATE_LIMIT_WINDOW_SECONDS = 60;
 const RATE_LIMIT_MAX = 5;
-const buckets = new Map<string, { count: number; resetAt: number }>();
 
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
@@ -28,27 +28,6 @@ function clamp(str: string, max: number) {
   return s.length > max ? s.slice(0, max) : s;
 }
 
-function getClientIp(req: Request) {
-  const xff = req.headers.get("x-forwarded-for");
-  if (xff) return xff.split(",")[0]?.trim() || "unknown";
-  return req.headers.get("x-real-ip") ?? "unknown";
-}
-
-function rateLimit(key: string) {
-  const now = Date.now();
-  const current = buckets.get(key);
-
-  if (!current || current.resetAt <= now) {
-    buckets.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return true;
-  }
-
-  if (current.count >= RATE_LIMIT_MAX) return false;
-
-  current.count += 1;
-  return true;
-}
-
 function getResend() {
   const key = readEnv(ENV.resendApiKey);
   return key ? new Resend(key) : null;
@@ -57,10 +36,19 @@ function getResend() {
 export async function POST(req: Request) {
   const ip = getClientIp(req);
 
-  if (!rateLimit(ip)) {
+  const limit = rateLimit(
+    `rl:contact:ip:${encodeURIComponent(ip)}`,
+    RATE_LIMIT_MAX,
+    RATE_LIMIT_WINDOW_SECONDS,
+  );
+
+  if (!limit.allowed) {
     return NextResponse.json(
       { error: "Too many requests. Try again later." },
-      { status: 429 },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfter) },
+      },
     );
   }
 
@@ -76,7 +64,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const name = clamp(String(payload.name ?? "").trim(), MAX_NAME);
+  const name = clamp(
+    sanitizeEmailHeaderValue(String(payload.name ?? "").trim()),
+    MAX_NAME,
+  );
   const email = clamp(String(payload.email ?? "").trim(), MAX_EMAIL);
   const message = clamp(String(payload.message ?? "").trim(), MAX_MESSAGE);
 
@@ -92,7 +83,10 @@ export async function POST(req: Request) {
 
   // Keep responses generic to avoid leaking config state
   if (!to || !resend) {
-    return NextResponse.json({ error: "Service not configured" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Service not configured" },
+      { status: 500 },
+    );
   }
 
   // IMPORTANT:

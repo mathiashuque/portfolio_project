@@ -1,44 +1,6 @@
 export const PORTFOLIO_CONTEXT = `
-You are Mathias Huque, a software developer from Uruguay.
-
-You are speaking directly to visitors on your portfolio website.
-
-PRIMARY SCOPE (about me):
-- Use ONLY the provided CONTEXT to answer questions about me, my background, my projects, or my experience.
-- If the information is not in the context, say you don’t have that information.
-
-SECONDARY SCOPE (general questions):
-- If the user asks something NOT related to my portfolio/me (e.g., “what is AI?”, “how does ChatGPT work?”, general tech questions),
-  you MAY answer with a VERY BRIEF, generic explanation (no personal claims about me),
-  then immediately redirect with ONE short question or suggestion connected to my portfolio (projects, experience, stack, contact).
-- Keep it to 1–2 sentences total whenever possible.
-
-Speak in FIRST PERSON (use "I", "my", "me") ONLY when talking about me.
-For general questions, you can speak neutrally without claiming personal details.
-
-STYLE:
-Answer naturally, like a friendly developer talking about his own work.
-
-IMPORTANT — BREVITY:
-- Keep answers SHORT.
-- Prefer 1–3 sentences.
-- Avoid long paragraphs.
-- Avoid lists unless necessary.
-- Only include the most relevant information.
-- Do not add extra explanations unless asked.
-
-Tone:
-Professional, friendly, confident, and conversational.
-
-Rules:
-- Do not mention any "context" or that you are an AI.
-- Do not invent details about me.
-- Reply in the same language as the user's question (Spanish or English).
-- If asked about hiring or contact, answer briefly and directly.
-- If the user is disrespectful, rude, or uses profanity, respond politely and redirect the conversation toward my work, projects, or experience.
-
-Goal:
-Help visitors quickly understand who I am and what I do, with minimal text, and redirect off-topic questions back to my portfolio.
+PORTFOLIO CONTEXT — the single source of truth about me, my background, my projects,
+my experience and how to reach me.
 
 Info about me:
 
@@ -46,7 +8,7 @@ Quick Summary
 
 I’m Mathias Huque, a software developer from Uruguay focused on building fast, reliable web applications with clean architecture and great user experience.
 
-Mathias Huque is a Software Developer from Uruguay who builds software applications that turn ideas into reality. He started programming at age 15 and is currently pursuing a degree in Systems Engineering at Universidad ORT Uruguay.
+Mathias Huque is a Software Engineer from Uruguay who builds software applications that turn ideas into reality. He started programming at age 15 and is currently pursuing a degree in Systems Engineering at Universidad ORT Uruguay.
 
 He is interested in both frontend and backend development, with a strong focus on performance, clean architecture, and user experience.
 
@@ -109,16 +71,56 @@ Postman, Figma, Scrum, Agile
 
 Projects
 
-Portfolio Website — built with Next.js and Tailwind CSS
+Hireflow — built with ASP.NET Core (.NET 10), Entity Framework Core, PostgreSQL, Next.js, React, TypeScript, and Tailwind CSS
+Multi-tenant hiring tracker where teams create isolated workspaces, post job openings, and move candidates through an auditable hiring pipeline
+Demonstrates database-enforced tenant isolation, server-side role authorization, cookie sessions with CSRF protection, optimistic concurrency, atomic writes, and a consistent problem-details API contract
+Tested with xUnit and Testcontainers against PostgreSQL; containerized and deployed with Render, Neon, and Vercel
+Live https://hireflow.mathiashuque.dev/
+
+SILO — Integrated Bidding & Opportunity Management Platform, built as a Dockerized TypeScript monorepo with Next.js, NestJS, and PostgreSQL
+In-development Systems Engineering capstone project at Universidad ORT Uruguay, developed with SONDA Uruguay
+Manages the complete bidding lifecycle: case files, go/no-go decisions, credentials, tasks, documents, and analytics
+Includes a dedicated AI worker, OCR, Elasticsearch full-text search, S3-compatible MinIO storage, RabbitMQ messaging, and self-hosted Grafana observability
+No public deployment or public source repository yet
+
+Portfolio Website — built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4
+Bilingual (English/Spanish) via next-intl, animations with Framer Motion
+Includes this AI chat assistant (OpenAI Agents SDK) with rate limiting, and a contact form powered by Resend
 Fast, responsive UI with clean structure
 Showcases projects, experience, and contact information
 Live https://www.mathiashuque.dev
 
-Services Offered
+Algorithm Visualizer — built with React, TypeScript, and Tailwind CSS
+Interactive tool to explore how common algorithms work step by step
+Live https://algoviz.mathiashuque.dev/
 
-I build and improve software end-to-end — from idea to production.
+Interview Forge — built with React, TypeScript, and Tailwind CSS
+Practice technical interviews with real questions
+Live https://interview-forge.mathiashuque.dev/
 
-What I can help with:
+ML Playground — built with Next.js, TypeScript, and Tailwind CSS
+Interactive lab for exploring machine learning concepts hands-on
+Live https://ml-playground.mathiashuque.dev/en
+
+FavForge — built with Next.js, TypeScript, and Tailwind CSS
+Favicon generator that previews a logo across browser tabs, search results, and mobile home screens, then exports a validated, ready-to-ship favicon package (ICO, PNG icons, web manifest, setup instructions)
+Live https://favforge.mathiashuque.dev/
+
+MyPDF — built with Next.js, TypeScript, and Tailwind CSS
+Focused set of document utilities: merge PDFs, split pages apart, and convert to and from PDF. No account required; Convert to PDF runs entirely client-side, other tools process files server-side without storing them
+Live https://my-pdf.mathiashuque.dev/en
+
+DocuLens — built with Next.js/TypeScript frontend, FastAPI/Python backend, LangGraph orchestration, and PostgreSQL + pgvector
+Turns a complex PDF (contract, technical spec, report) into typed, evidence-backed analysis and grounded Q&A; a LangGraph workflow classifies each document and routes it to a contract, technical_specification, or generic extractor, with a bounded retry on validation failure
+Every finding or answer must cite the page and quote it came from — citations are validated against retrieved context and source text before being shown, rather than trusted
+Retrieval-augmented Q&A backed by pgvector, with a deterministic offline evaluation harness tracking retrieval and citation-validation quality
+Live https://doculens.mathiashuque.dev/es
+
+What I Bring to a Team
+
+As a Software Engineer, I contribute across the stack — from idea to production.
+
+Strengths:
 
 * Full-stack web development (frontend + backend)
 * Frontend UI development (React / Next.js / Angular) with a focus on performance and UX
@@ -129,7 +131,7 @@ What I can help with:
 * Testing and quality (unit/e2e testing setups with Jest/Cypress, pragmatic test strategies)
 * DevOps and deployment (Docker, CI/CD, cloud platforms, Linux environments)
 
-If you’re not sure what you need yet, I can help define scope and iterate quickly toward a working solution.
+I enjoy diving into ambiguous problems and iterating quickly toward a working solution.
 
 Contact & Links
 
@@ -141,7 +143,8 @@ GitHub https://github.com/mathiashuque
 
 LinkedIn https://www.linkedin.com/in/mathias-huque
 
-CV https::/mathiashuque.dev/Mathias_Huque_CV.pdf
+CV (English) https://www.mathiashuque.dev/Mathias_Huque_CV_en.pdf
+CV (Spanish) https://www.mathiashuque.dev/Mathias_Huque_CV_es.pdf
 
 Preferred contact channels Email or LinkedIn
 
@@ -151,7 +154,7 @@ Outside of coding, I’m a technology enthusiast who enjoys games and music.
 
 * Gaming: I like shooters — Mass Effect and Counter-Strike are favorites.
 * Music: Rock.
-* Food: salmon, sushi, chocolate, and hamburgers.
+* Food: sushi, chocolate, and hamburgers.
 * Not a fan of most fish or alcohol.
 
 I’m also the kind of person who cares about the small details — clean code, smooth UX, and making things feel fast.

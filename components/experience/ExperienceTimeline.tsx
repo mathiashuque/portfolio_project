@@ -1,5 +1,10 @@
 import React, { useCallback, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import ExperienceItem from "./ExperienceItem";
 import type { Experience } from "./types";
 
@@ -40,7 +45,7 @@ function TimelineRow({
   });
 
   return (
-    <motion.div ref={ref} style={{ y }}>
+    <motion.div ref={ref} style={{ y }} data-timeline-item>
       <ExperienceItem exp={exp} active={active} />
     </motion.div>
   );

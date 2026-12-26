@@ -1,27 +1,19 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { HiOutlineMenu, HiOutlineX } from "react-icons/hi";
+import { Menu, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import MobileMenu from "./MobileMenu";
 import NavLinks from "./NavLinks";
+import SocialLinks from "./SocialLinks";
 import ThemeToggle from "./ThemeToggle";
 import { NAV_LINKS } from "./constants";
 import LanguageSwitcher from "./LanguageSwitcher";
 
-
-function getInitialDark(): boolean {
-  // In Next.js client components this will run on the client,
-  // but keep the guard for safety/tests.
-  if (typeof window === "undefined") return true;
-
-  const stored = window.localStorage.getItem("theme");
-  return stored ? stored === "dark" : true;
-}
-
 export default function Navbar() {
+  const t = useTranslations("Nav");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState<boolean>(getInitialDark);
   const [active, setActive] = useState("#home");
   const navRef = useRef<HTMLElement | null>(null);
 
@@ -36,14 +28,6 @@ export default function Navbar() {
     window.addEventListener("resize", setNavHeight);
     return () => window.removeEventListener("resize", setNavHeight);
   }, []);
-
-  // Sync theme state -> DOM + storage (no setState here)
-  useLayoutEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    localStorage.setItem("theme", dark ? "dark" : "light");
-  }, [dark]);
-
-  const toggleTheme = () => setDark((prev) => !prev);
 
   // Scroll background
   useEffect(() => {
@@ -116,8 +100,6 @@ export default function Navbar() {
       });
     };
 
-    // If the same lint rule ever complains here too, replace this line with:
-    // requestAnimationFrame(computeActive);
     computeActive();
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -159,8 +141,9 @@ export default function Navbar() {
 
         {/* Right (desktop) */}
         <div className="hidden lg:flex ml-auto items-center gap-4 text-2xl">
-          <LanguageSwitcher />  
-          <ThemeToggle dark={dark} onToggle={toggleTheme} variant="icon" />
+          <SocialLinks />
+          <LanguageSwitcher />
+          <ThemeToggle variant="icon" />
         </div>
 
         {/* Mobile menu button */}
@@ -173,11 +156,11 @@ export default function Navbar() {
     transition-all duration-200 hover:scale-105
     dark:text-white/80 dark:hover:text-white dark:hover:bg-white/10
   "
-          aria-label="Toggle menu"
+          aria-label={t("aria.toggleMenu")}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <HiOutlineX size={24} /> : <HiOutlineMenu size={24} />}
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
@@ -185,8 +168,6 @@ export default function Navbar() {
         open={open}
         links={NAV_LINKS}
         active={active}
-        dark={dark}
-        onToggleTheme={toggleTheme}
         onNavigate={(href) => {
           setActive(href);
           setOpen(false);

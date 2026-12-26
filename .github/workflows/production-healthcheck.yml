@@ -1,0 +1,63 @@
+name: Production Health Checks
+
+on:
+  schedule:
+    # Runs every day at 10:22 UTC.
+    - cron: "22 10 * * *"
+  workflow_dispatch:
+  deployment_status:
+
+permissions: {}
+
+concurrency:
+  group: production-health-${{ github.event.deployment.id || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  health-check:
+    name: Check ${{ matrix.service }}
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (
+        github.event.deployment_status.state == 'success' &&
+        github.event.deployment.environment == 'Production'
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - openai
+          - resend
+
+    env:
+      HEALTHCHECK_TOKEN: ${{ secrets.HEALTHCHECK_TOKEN }}
+      HEALTHCHECK_URL: https://www.mathiashuque.dev/api/health?service=${{ matrix.service }}
+
+    steps:
+      - name: Check deployed ${{ matrix.service }} service
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          : "${HEALTHCHECK_TOKEN:?Set the HEALTHCHECK_TOKEN Actions secret}"
+
+          response="$(
+            curl \
+              --fail-with-body \
+              --silent \
+              --show-error \
+              --connect-timeout 5 \
+              --max-time 20 \
+              --retry 4 \
+              --retry-all-errors \
+              --retry-delay 5 \
+              --retry-max-time 60 \
+              -H "Authorization: Bearer ${HEALTHCHECK_TOKEN}" \
+              "${HEALTHCHECK_URL}"
+          )"
+
+          echo "${{ matrix.service }} production health response:"
+          printf '%s\n' "${response}"

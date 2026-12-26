@@ -1,11 +1,13 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { SITE } from "@/lib/site";
+
 export default function Footer() {
   const t = useTranslations("Footer");
   const iconClass = "text-muted hover:text-text transition";
 
   return (
-    <footer className="py-14 bg-panel text-text border-t border-border/10">
+    <footer className="snap-start snap-always py-14 bg-panel text-text border-t border-border/10">
       <div className="mx-auto max-w-5xl px-4 text-center">
         {/* Name */}
         <h3 className="text-lg font-semibold">Mathias Huque</h3>
@@ -18,7 +20,7 @@ export default function Footer() {
         {/* Social icons */}
         <div className="mt-6 flex justify-center gap-6">
           <SocialLink
-            href="https://github.com/mathiashuque"
+            href={SITE.githubUrl}
             label={t("social.github")}
             className={iconClass}
           >
@@ -26,7 +28,7 @@ export default function Footer() {
           </SocialLink>
 
           <SocialLink
-            href="https://linkedin.com/in/mathias-huque"
+            href={SITE.linkedInUrl}
             label={t("social.linkedin")}
             className={iconClass}
           >
@@ -34,7 +36,7 @@ export default function Footer() {
           </SocialLink>
 
           <SocialLink
-            href={`mailto:${atob("Y29udGFjdEBtYXRoaWFzaHVxdWUuZGV2")}`}
+            href={`mailto:${SITE.contactEmail}`}
             label={t("social.email")}
             className={iconClass}
           >
