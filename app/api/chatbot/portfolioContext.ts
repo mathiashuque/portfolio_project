@@ -94,10 +94,6 @@ Algorithm Visualizer — built with React, TypeScript, and Tailwind CSS
 Interactive tool to explore how common algorithms work step by step
 Live https://algoviz.mathiashuque.dev/
 
-Interview Forge — built with React, TypeScript, and Tailwind CSS
-Practice technical interviews with real questions
-Live https://interview-forge.mathiashuque.dev/
-
 ML Playground — built with Next.js, TypeScript, and Tailwind CSS
 Interactive lab for exploring machine learning concepts hands-on
 Live https://ml-playground.mathiashuque.dev/en

@@ -100,7 +100,6 @@
     ],
     "hireflow": "Tracker de contratación multi-tenant con aislamiento real entre espacios, autorización por roles y una API segura y consistente.",
     "algorithmVisualizer": "Visualizaciones paso a paso de algoritmos y estructuras de datos fundamentales.",
-    "interviewForge": "Practica entrevistas con preguntas reales",
     "mlPlayground": "Laboratorio interactivo para explorar el aprendizaje automático",
     "favForge": "Generador de favicons con vista previa en vivo y paquetes de exportación",
     "myPdf": "Conversión de PDF en el cliente y combinar/dividir en el servidor — sin cuenta ni almacenamiento de archivos.",
