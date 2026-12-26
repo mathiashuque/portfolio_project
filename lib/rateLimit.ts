@@ -1,34 +1,40 @@
-import { getRedis, REDIS_TIMEOUT_MS } from "./redis";
-import { withTimeout } from "./timeout";
-
 export type RateLimitResult =
   { allowed: true } | { allowed: false; retryAfter: number };
 
+const SWEEP_THRESHOLD = 1_000;
+
+const windows = new Map<string, { count: number; resetAt: number }>();
+
+function sweepExpired(now: number) {
+  for (const [key, window] of windows) {
+    if (window.resetAt <= now) windows.delete(key);
+  }
+}
+
 /**
  * Cuenta la request dentro de una ventana de `windowSeconds` y decide si pasa
- * el límite. El INCR y el EXPIRE viajan en un solo MULTI para que el contador
- * se cree y se expire de forma atómica.
+ * el límite. Los contadores viven en memoria: cada instancia cuenta por su
+ * cuenta y se reinician con el proceso.
  */
-export async function rateLimit(
+export function rateLimit(
   key: string,
   limit: number,
   windowSeconds: number,
-  label = "redis.rateLimit",
-): Promise<RateLimitResult> {
-  const redis = getRedis();
+): RateLimitResult {
+  const now = Date.now();
+  if (windows.size >= SWEEP_THRESHOLD) sweepExpired(now);
 
-  const [count] = await withTimeout(
-    redis.multi().incr(key).expire(key, windowSeconds, "NX").exec(),
-    label,
-    REDIS_TIMEOUT_MS,
-  );
+  let window = windows.get(key);
+  if (!window || window.resetAt <= now) {
+    window = { count: 0, resetAt: now + windowSeconds * 1_000 };
+    windows.set(key, window);
+  }
+  window.count += 1;
 
-  if (Number(count) <= limit) return { allowed: true };
-
-  const ttl = await withTimeout(redis.ttl(key), "redis.ttl", REDIS_TIMEOUT_MS);
+  if (window.count <= limit) return { allowed: true };
 
   return {
     allowed: false,
-    retryAfter: typeof ttl === "number" && ttl > 0 ? ttl : windowSeconds,
+    retryAfter: Math.ceil((window.resetAt - now) / 1_000),
   };
 }

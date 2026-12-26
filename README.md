@@ -11,13 +11,13 @@ A bilingual portfolio showcasing my work as a full-stack developer. It combines 
 - English and Spanish experiences with locale-aware routing
 - Accessible responsive UI, dark mode, and reduced-motion support
 - OpenAI-powered assistant grounded in portfolio content
-- Redis-backed rate limiting and short-term chat history
+- Built-in rate limiting and short-term chat memory
 - Resend contact form with validation, bot protection, and generic error responses
 - SEO metadata, sitemap, Open Graph assets, and protected health checks
 
 ## Built with
 
-Next.js 16, React 19, TypeScript, Tailwind CSS, Motion, next-intl, OpenAI Agents SDK, Upstash Redis, Resend, Vitest, and Vercel.
+Next.js 16, React 19, TypeScript, Tailwind CSS, Motion, next-intl, OpenAI Agents SDK, Resend, Vitest, and Vercel.
 
 ## Run locally
 
@@ -47,7 +47,7 @@ Open [http://localhost:3000](http://localhost:3000); `/` redirects to `/en`. Use
 > **Deploying the container publicly:** two things depend on how you serve it.
 >
 > 1. `getClientIp()` only trusts `x-forwarded-for` while `NODE_ENV !== "production"` (production expects `x-vercel-forwarded-for`). A plain production container therefore resolves every visitor to `unknown`, and the chatbot and contact rate limiters share a single bucket.
-> 2. The chat session cookie (`chat_sid_v2`) is flagged `Secure` in production, so a container served over `http://` on a non-localhost host never gets it back: every message starts a fresh session, the chat loses its memory, and the per-session limit degrades to per-request.
+> 2. The chat session cookie (`chat_sid_v2`) is flagged `Secure` in production, so a container served over `http://` on a non-localhost host never gets it back: every message starts a fresh session and the per-session limit degrades to per-request.
 >
 > Terminate the container behind a reverse proxy that sets a trusted forwarding header, serve it over TLS, and make both decisions explicit (an opt-in flag for the forwarded header, and the cookie's `secure` flag derived from the request protocol) before exposing it.
 
@@ -72,7 +72,7 @@ styles/       Theme tokens
 Dockerfile    Three-stage build (deps → builder → standalone runner)
 ```
 
-The app uses the Next.js App Router. Requests are localized through `next-intl`; server-only API routes integrate OpenAI, Upstash Redis, and Resend. Tests cover the chatbot guardrails, the chat client's reply handling, and shared server-security behavior.
+The app uses the Next.js App Router. Requests are localized through `next-intl`; server-only API routes integrate OpenAI and Resend. Rate limits are counted in memory, per server instance, and the browser sends the recent chat history with each message. Tests cover the chatbot guardrails, the chat client's reply handling, and shared server-security behavior.
 
 ## License
 

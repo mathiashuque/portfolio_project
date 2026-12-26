@@ -36,21 +36,11 @@ function getResend() {
 export async function POST(req: Request) {
   const ip = getClientIp(req);
 
-  let limit: Awaited<ReturnType<typeof rateLimit>>;
-  try {
-    limit = await rateLimit(
-      `rl:contact:ip:${encodeURIComponent(ip)}`,
-      RATE_LIMIT_MAX,
-      RATE_LIMIT_WINDOW_SECONDS,
-      "redis.contactRateLimit",
-    );
-  } catch (error) {
-    console.error("[contact] Redis rate limiter failed", error);
-    return NextResponse.json(
-      { error: "Service temporarily unavailable" },
-      { status: 503 },
-    );
-  }
+  const limit = rateLimit(
+    `rl:contact:ip:${encodeURIComponent(ip)}`,
+    RATE_LIMIT_MAX,
+    RATE_LIMIT_WINDOW_SECONDS,
+  );
 
   if (!limit.allowed) {
     return NextResponse.json(
