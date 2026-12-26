@@ -21,7 +21,7 @@ export default function ExperienceItem({
       className={cn("relative pl-12 sm:pl-14", className)}
       initial={{ opacity: 0, y: 35 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ amount: 0.1 }}
+      viewport={{ amount: 0.1, once: true }}
       transition={{
         duration: 0.8,
         ease: [0.22, 1, 0.36, 1],
@@ -33,15 +33,15 @@ export default function ExperienceItem({
           "absolute left-3.25 top-3 h-4 w-4 rounded-full",
           "transition-[transform,background-color,box-shadow] duration-300",
           active
-            ? "bg-zinc-900 dark:bg-zinc-100 scale-110 shadow-[0_0_0_6px_rgba(24,24,27,0.10)] dark:shadow-[0_0_0_6px_rgba(244,244,245,0.10)]"
-            : "bg-zinc-400 dark:bg-zinc-600",
+            ? "bg-accent scale-110 shadow-[0_0_0_6px_rgb(249_115_22/0.2)]"
+            : "bg-faint",
         )}
       />
 
       <div className="space-y-4">
         <h3 className="text-2xl sm:text-3xl font-semibold text-text leading-tight">
           {exp.role}
-          {exp.focus && <span className="text-text/70"> — {exp.focus}</span>}
+          {exp.focus && <span className="text-muted/80"> — {exp.focus}</span>}
         </h3>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base text-muted/90">
@@ -73,7 +73,7 @@ export default function ExperienceItem({
         </div>
 
         {(exp.location || exp.modality) && (
-          <div className="text-base text-muted/75">
+          <div className="text-base text-muted/80">
             {exp.location ?? null}
             {exp.location && exp.modality ? <span> · </span> : null}
             {exp.modality ?? null}

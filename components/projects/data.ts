@@ -27,6 +27,7 @@ export const FEATURED_PROJECT: FeaturedProject = {
 export const PROJECTS: Project[] = [
   {
     name: "Hireflow",
+    color: "#0f766e",
     descriptionKey: "hireflow",
     tech: [".NET", "Next.js", "PostgreSQL", "Docker"],
     link: "https://hireflow.mathiashuque.dev/",
@@ -34,6 +35,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Algorithm Visualizer",
+    color: "#4f46e5",
     descriptionKey: "algorithmVisualizer",
     tech: ["React", "Tailwind", "TypeScript"],
     link: "https://algoviz.mathiashuque.dev/",
@@ -41,6 +43,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "MyPDF",
+    color: "#be123c",
     descriptionKey: "myPdf",
     tech: ["Next.js", "Tailwind", "TypeScript"],
     link: "https://my-pdf.mathiashuque.dev/en",
@@ -48,6 +51,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Interview Forge",
+    color: "#b45309",
     descriptionKey: "interviewForge",
     tech: ["React", "Tailwind", "TypeScript"],
     link: "https://interview-forge.mathiashuque.dev/",
@@ -55,6 +59,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "ML Playground",
+    color: "#0369a1",
     descriptionKey: "mlPlayground",
     tech: ["Next.js", "Tailwind", "TypeScript"],
     link: "https://ml-playground.mathiashuque.dev/en",
@@ -62,6 +67,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "FavForge",
+    color: "#a21caf",
     descriptionKey: "favForge",
     tech: ["Next.js", "Tailwind", "TypeScript"],
     link: "https://favforge.mathiashuque.dev/",
@@ -69,6 +75,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "DocuLens",
+    color: "#6d28d9",
     descriptionKey: "docuLens",
     tech: ["Next.js", "FastAPI", "LangGraph", "PostgreSQL"],
     link: "https://doculens.mathiashuque.dev/es",

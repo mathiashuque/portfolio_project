@@ -6,6 +6,7 @@ import {
   OutputGuardrailTripwireTriggered,
 } from "@openai/agents";
 import type { AgentInputItem } from "@openai/agents";
+import { ENV, readEnv } from "@/lib/env";
 import { INSTRUCTIONS } from "./prompt";
 import { PORTFOLIO_CONTEXT } from "./portfolioContext";
 import {
@@ -15,6 +16,8 @@ import {
 } from "./guardrails";
 import { blockedReply } from "./blockedReply";
 
+const DEFAULT_MODEL = "gpt-6-luna";
+
 const runner = new Runner({
   traceMetadata: { __trace_source__: "agent-builder" },
 });
@@ -22,7 +25,7 @@ const runner = new Runner({
 const agent = new Agent({
   name: "Agent",
   instructions: `${INSTRUCTIONS}\n\n${PORTFOLIO_CONTEXT}`,
-  model: "gpt-5-nano",
+  model: readEnv(ENV.openaiModel) ?? DEFAULT_MODEL,
   modelSettings: { reasoning: { effort: "low" } },
   inputGuardrails: [moderationInputGuardrail],
   outputGuardrails: [moderationOutputGuardrail],

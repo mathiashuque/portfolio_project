@@ -18,6 +18,7 @@ const config = {
 
         accent: "rgb(var(--accent) / <alpha-value>)",
         "accent-2": "rgb(var(--accent-2) / <alpha-value>)",
+        "accent-ink": "rgb(var(--accent-ink) / <alpha-value>)",
       },
       keyframes: {
         "marquee-px": {

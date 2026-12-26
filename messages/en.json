@@ -1,7 +1,6 @@
 {
   "Nav": {
     "home": "Home",
-    "about": "About",
     "experience": "Experience",
     "projects": "Projects",
     "stack": "Stack",
@@ -24,7 +23,7 @@
     "badge": "Hello, World! 👋 I’m Mathias!",
     "headline": "Software Engineer Building{br}{highlight}.",
     "headlineHighlight": "Reliable, Scalable Systems",
-    "paragraph": "Systems Engineering student and Computer Science professor at Universidad ORT Uruguay, focused on full-stack and backend engineering — from data structures and algorithms to production-ready systems.",
+    "paragraph": "Final-year Systems Engineering student at Universidad ORT Uruguay, where I also teach Computer Science fundamentals. I build reliable, well-structured systems across the stack, and teaching pushes me toward predictable, testable code that lasts.",
     "availability": "Open to Software Engineer roles in Uruguay & remote in UTC-3 compatible timezones (Americas)",
     "contactCta": "Contact →",
     "cvCta": "Resume ↓",
@@ -41,77 +40,9 @@
       "technicalCommunication": "Technical Communication"
     }
   },
-
-  "About": {
-    "tabs": {
-      "bio": { "label": "About" },
-      "services": { "label": "Focus" },
-      "impact": { "label": "Now" }
-    },
-
-    "bio": {
-      "title": "About Mathias Huque",
-      "paragraphs": [
-        "I'm a Software Engineer and final-year Systems Engineering student at Universidad ORT Uruguay, where I also teach Computer Science fundamentals and Data Structures & Algorithms. I focus on building reliable, well-structured systems across the stack, from architecture to implementation.",
-        "Teaching sharpens the way I engineer: explaining algorithms and abstractions clearly, and designing exercises that hold up under scrutiny, both push me toward code that is predictable, testable, and built to last. I approach engineering pragmatically, balancing technical depth with real-world constraints to ship solutions that are efficient, scalable, and maintainable."
-      ]
-    },
-
-    "services": {
-      "title": "Engineering Focus",
-      "subtitle": "Where I focus as a software engineer.",
-      "items": [
-        {
-          "iconKey": "binary",
-          "title": "Data Structures & Algorithms",
-          "description": "Strong CS fundamentals from both studying and teaching them, used to reason about correctness and efficiency."
-        },
-        {
-          "iconKey": "layoutGrid",
-          "title": "Software Architecture",
-          "description": "Designing clean, modular systems that stay understandable as they grow, like SILO's C4-modeled architecture."
-        },
-        {
-          "iconKey": "database",
-          "title": "Backend & APIs",
-          "description": "Building reliable services and data layers with Node.js, NestJS, and PostgreSQL."
-        },
-        {
-          "iconKey": "code2",
-          "title": "Full-Stack Development",
-          "description": "Shipping complete features end-to-end with TypeScript, React, and Next.js."
-        },
-        {
-          "iconKey": "gauge",
-          "title": "Performance & Scalability",
-          "description": "Profiling and refining systems for predictable behavior under real-world constraints."
-        },
-        {
-          "iconKey": "graduationCap",
-          "title": "Technical Communication",
-          "description": "Teaching Computer Science fundamentals and mentoring students at Universidad ORT Uruguay."
-        }
-      ]
-    },
-
-    "impact": {
-      "title": "Right Now",
-      "subtitle": "Where I am in my engineering journey.",
-      "items": [
-        "Final-year Systems Engineering student at Universidad ORT Uruguay, expected to graduate in March 2027.",
-        "Teaching Fundamentals of Computing, and previously Data Structures & Algorithms, at Universidad ORT Uruguay.",
-        "Building SILO, a full-stack capstone platform for SONDA Uruguay — TypeScript, Next.js, NestJS, and PostgreSQL.",
-        "Open to Software Engineer roles — full-time, internship, or contract — based in Uruguay or remote in UTC-3 compatible timezones (US & South America).",
-        "Based in Montevideo, Uruguay (UTC-3)."
-      ]
-    }
-  },
-
   "Experience": {
-    "eyebrow": "EXPERIENCE",
-    "title": "My Experience RoadMap",
+    "title": "My Experience [RoadMap]",
     "subtitle": "Journey through academia and industry, highlighting key roles and contributions along the way.",
-
     "items": [
       {
         "role": "Professor",
@@ -149,16 +80,12 @@
       }
     ]
   },
-
   "Projects": {
     "view": "View",
     "header": {
-      "kicker": "MY PROJECTS",
-      "title": "Selected Work",
+      "title": "Selected [Work]",
       "subtitle": "A selection of projects spanning a full-stack capstone platform, algorithmic tooling, and developer utilities."
     },
-
-    "siloKicker": "FEATURED",
     "silo": "An end-to-end platform for managing bids and opportunities — bringing case files, go/no-go decisions, credentials, tasks, documents, and analytics into one traceable workflow.",
     "siloDescriptionSecondary": "Developed as my Systems Engineering capstone with SONDA Uruguay, SILO is a Dockerized monorepo with a Next.js frontend, NestJS backend and AI worker, OCR, full-text search, S3-compatible document storage, asynchronous messaging, and self-hosted observability.",
     "siloSecondaryTitle": "Integrated Bidding & Opportunity Management Platform",
@@ -179,11 +106,9 @@
     "myPdf": "Client-side PDF conversion plus server-side merge and split — no account or file storage.",
     "docuLens": "Typed, evidence-backed PDF analysis — a LangGraph pipeline classifies and routes documents, validates every citation against the source before it's shown."
   },
-
   "Stack": {
     "header": {
-      "kicker": "STACK",
-      "title": "Skills & Technologies",
+      "title": "Skills & [Technologies]",
       "subtitle": "Explore the stacks I rely on to ship production-ready software."
     },
     "primaryTitle": "Core Stack",
@@ -194,10 +119,8 @@
       "toolsPlatforms": "Tools & Platforms"
     }
   },
-
   "Contact": {
-    "kicker": "CONTACT",
-    "title": "Get In Touch",
+    "title": "Get In [Touch]",
     "cardTitle": "Let's Connect",
     "cardBody": "I'm actively looking for Software Engineer opportunities — in Uruguay or remote in UTC-3 compatible timezones (US & South America). If you'd like to talk about a role, feel free to reach out.",
     "links": {
@@ -213,7 +136,7 @@
       "messageLabel": "Your Message",
       "messagePlaceholder": "Your Message",
       "sendButton": "Send Message",
-      "note": "By sending, your email client may open.",
+      "note": "This sends me an email.",
       "errors": {
         "missingFields": "Please fill in all fields.",
         "invalidEmail": "Please enter a valid email address.",
@@ -225,7 +148,6 @@
       }
     }
   },
-
   "Footer": {
     "subtitle": "Software Engineer focused on reliable systems, clean architecture, and Computer Science fundamentals.",
     "credits": "Loosely designed in Figma and coded in Visual Studio Code by yours truly. Built with Next.JS and Tailwind CSS, deployed with Vercel.",
@@ -235,9 +157,11 @@
       "email": "Email"
     }
   },
-
   "ChatWidget": {
-    "fab": { "open": "Chat", "close": "Close" },
+    "fab": {
+      "open": "Chat",
+      "close": "Close"
+    },
     "aria": {
       "openChat": "Open chat",
       "closeChat": "Close chat",
@@ -264,7 +188,9 @@
         "How can I contact you?"
       ]
     },
-    "scrollToBottom": { "label": "Jump to latest ↓" },
+    "scrollToBottom": {
+      "label": "Jump to latest ↓"
+    },
     "rateLimit": "You’ve reached the question limit for now. Please contact Mathias if you have any more questions.",
     "errors": {
       "noResponse": "Sorry — I didn’t get a response. Please try again.",

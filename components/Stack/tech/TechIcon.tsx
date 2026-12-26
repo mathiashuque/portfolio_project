@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
+  logoFilter,
   palette,
   rgba,
   techIconRadius,
@@ -182,6 +183,7 @@ export default function TechIcon({
             className={[
               "relative z-10 object-contain transition-transform duration-700 ease-out",
               iconSizeClass,
+              logoFilter[color],
               "group-hover:scale-105",
             ].join(" ")}
             style={{
@@ -192,7 +194,7 @@ export default function TechIcon({
       </div>
 
       {showLabel && (
-        <p className="mt-2 text-center text-xs sm:text-sm font-medium text-muted/90">
+        <p className="mt-2 text-center text-sm font-medium text-muted/90">
           {name}
         </p>
       )}

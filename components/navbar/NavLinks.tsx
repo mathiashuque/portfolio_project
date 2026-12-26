@@ -18,7 +18,9 @@ export default function NavLinks({
   return (
     <div
       className={
-        direction === "row" ? "flex items-center gap-2" : "flex flex-col gap-2"
+        direction === "row"
+          ? "flex items-center gap-1 xl:gap-2"
+          : "flex flex-col gap-2"
       }
     >
       {links.map((l) => {

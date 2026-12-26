@@ -20,8 +20,8 @@ export function ChatMessageBubble({
       <div
         className={
           isUser
-            ? "max-w-[85%] rounded-2xl rounded-br-md bg-white/10 px-4 py-2.5 text-base text-white whitespace-pre-wrap wrap-anywhere"
-            : "max-w-[85%] rounded-2xl rounded-bl-md bg-white/5 px-4 py-2.5 text-base text-white/90 whitespace-pre-wrap wrap-anywhere"
+            ? "max-w-[85%] rounded-2xl rounded-br-md bg-accent/20 px-4 py-2.5 text-base text-text whitespace-pre-wrap wrap-anywhere"
+            : "max-w-[85%] rounded-2xl rounded-bl-md bg-panel px-4 py-2.5 text-base text-text whitespace-pre-wrap wrap-anywhere"
         }
       >
         {m.role === "assistant" ? (

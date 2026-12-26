@@ -1,7 +1,6 @@
 {
   "Nav": {
     "home": "Inicio",
-    "about": "Sobre mí",
     "experience": "Experiencia",
     "projects": "Proyectos",
     "stack": "Tecnologías",
@@ -24,7 +23,7 @@
     "badge": "¡Hola, mundo! 👋 ¡Soy Mathias!",
     "headline": "Ingeniero de Software construyendo{br}{highlight}",
     "headlineHighlight": "sistemas confiables y escalables",
-    "paragraph": "Estudiante de Ingeniería en Sistemas y docente de Computación en la Universidad ORT Uruguay, enfocado en desarrollo full-stack y backend, desde estructuras de datos y algoritmos hasta sistemas listos para producción.",
+    "paragraph": "Estudiante de último año de Ingeniería en Sistemas en la Universidad ORT Uruguay, donde también doy clases de Fundamentos de Computación. Construyo sistemas confiables y bien estructurados en todo el stack, y enseñar me acerca a un código predecible y duradero.",
     "availability": "Disponible para roles de Ingeniería de Software en Uruguay y remoto en husos horarios compatibles con UTC-3 (América)",
     "contactCta": "Contacto →",
     "cvCta": "Abrir CV ↓",
@@ -41,77 +40,9 @@
       "technicalCommunication": "Comunicación técnica"
     }
   },
-
-  "About": {
-    "tabs": {
-      "bio": { "label": "Sobre mí" },
-      "services": { "label": "Enfoque" },
-      "impact": { "label": "Ahora" }
-    },
-
-    "bio": {
-      "title": "Sobre Mathias Huque",
-      "paragraphs": [
-        "Soy Ingeniero de Software y estudiante de último año de Ingeniería en Sistemas en la Universidad ORT Uruguay, donde también doy clases de Fundamentos de Computación y Estructuras de Datos y Algoritmos. Me enfoco en construir sistemas confiables y bien estructurados en todas las capas del stack, desde la arquitectura hasta la implementación.",
-        "Dar clases afila mi forma de encarar la ingeniería: explicar algoritmos y abstracciones con claridad, y diseñar ejercicios que resistan el escrutinio, me acercan a escribir código predecible, testeable y duradero. Encaro la ingeniería con pragmatismo, equilibrando profundidad técnica con restricciones reales para entregar soluciones eficientes, escalables y mantenibles."
-      ]
-    },
-
-    "services": {
-      "title": "Enfoque de Ingeniería",
-      "subtitle": "En qué me enfoco como ingeniero de software.",
-      "items": [
-        {
-          "iconKey": "binary",
-          "title": "Estructuras de Datos y Algoritmos",
-          "description": "Bases sólidas de CS, tanto por estudiarlas como por enseñarlas, aplicadas a razonar sobre corrección y eficiencia."
-        },
-        {
-          "iconKey": "layoutGrid",
-          "title": "Arquitectura de Software",
-          "description": "Diseño sistemas limpios y modulares que se mantienen entendibles a medida que crecen, como la arquitectura de SILO modelada con C4."
-        },
-        {
-          "iconKey": "database",
-          "title": "Backend y APIs",
-          "description": "Construyo servicios confiables y capas de datos con Node.js, NestJS y PostgreSQL."
-        },
-        {
-          "iconKey": "code2",
-          "title": "Desarrollo Full-Stack",
-          "description": "Entrego funcionalidades completas de punta a punta con TypeScript, React y Next.js."
-        },
-        {
-          "iconKey": "gauge",
-          "title": "Rendimiento y Escalabilidad",
-          "description": "Perfilo y ajusto sistemas para un comportamiento predecible bajo restricciones reales."
-        },
-        {
-          "iconKey": "graduationCap",
-          "title": "Comunicación Técnica",
-          "description": "Enseño fundamentos de Computación y guío estudiantes en la Universidad ORT Uruguay."
-        }
-      ]
-    },
-
-    "impact": {
-      "title": "Ahora Mismo",
-      "subtitle": "Dónde estoy en mi recorrido como ingeniero.",
-      "items": [
-        "Estudiante de último año de Ingeniería en Sistemas en la Universidad ORT Uruguay, con graduación prevista para marzo de 2027.",
-        "Doy clases de Fundamentos de Computación, y anteriormente de Estructuras de Datos y Algoritmos, en la Universidad ORT Uruguay.",
-        "Desarrollando SILO, una plataforma full-stack de proyecto de grado para SONDA Uruguay — TypeScript, Next.js, NestJS y PostgreSQL.",
-        "Disponible para roles de Ingeniería de Software — full-time, pasantía o contrato — en Uruguay o remoto en husos horarios compatibles con UTC-3 (EE. UU. y Sudamérica).",
-        "Con base en Montevideo, Uruguay (UTC-3)."
-      ]
-    }
-  },
-
   "Experience": {
-    "eyebrow": "EXPERIENCIA",
-    "title": "Mi Hoja de Ruta",
+    "title": "Mi [Hoja de Ruta]",
     "subtitle": "Un recorrido por la academia y la industria, destacando roles y contribuciones clave.",
-
     "items": [
       {
         "role": "Profesor",
@@ -149,15 +80,12 @@
       }
     ]
   },
-
   "Projects": {
     "view": "Ver",
     "header": {
-      "kicker": "MIS PROYECTOS",
-      "title": "Trabajo seleccionado",
+      "title": "Trabajo [seleccionado]",
       "subtitle": "Una selección de proyectos que abarca una plataforma full-stack de grado, herramientas algorítmicas y utilidades para desarrolladores."
     },
-    "siloKicker": "DESTACADO",
     "silo": "Una plataforma integral para gestionar licitaciones y oportunidades — reuniendo expedientes, decisiones go/no-go, antecedentes, tareas, documentos y analítica en un flujo trazable.",
     "siloDescriptionSecondary": "Desarrollada como mi proyecto de grado de Ingeniería en Sistemas junto a SONDA Uruguay, SILO es un monorepo dockerizado con frontend Next.js, backend y worker de IA en NestJS, OCR, búsqueda full-text, almacenamiento documental compatible con S3, mensajería asíncrona y observabilidad autogestionada.",
     "siloSecondaryTitle": "Sistema Integral de Licitaciones y Oportunidades",
@@ -172,17 +100,15 @@
     ],
     "hireflow": "Tracker de contratación multi-tenant con aislamiento real entre espacios, autorización por roles y una API segura y consistente.",
     "algorithmVisualizer": "Visualizaciones paso a paso de algoritmos y estructuras de datos fundamentales.",
-    "interviewForge": "Práctica entrevistas con preguntas reales",
+    "interviewForge": "Practica entrevistas con preguntas reales",
     "mlPlayground": "Laboratorio interactivo para explorar el aprendizaje automático",
     "favForge": "Generador de favicons con vista previa en vivo y paquetes de exportación",
     "myPdf": "Conversión de PDF en el cliente y combinar/dividir en el servidor — sin cuenta ni almacenamiento de archivos.",
     "docuLens": "Análisis de PDF tipado y con evidencia — un pipeline de LangGraph clasifica y enruta documentos, y valida cada cita contra la fuente antes de mostrarla."
   },
-
   "Stack": {
     "header": {
-      "kicker": "STACK",
-      "title": "Habilidades y tecnologías",
+      "title": "Habilidades y [tecnologías]",
       "subtitle": "Explora las tecnologías que uso para crear software listo para producción."
     },
     "primaryTitle": "Stack Principal",
@@ -193,10 +119,8 @@
       "toolsPlatforms": "Herramientas y plataformas"
     }
   },
-
   "Contact": {
-    "kicker": "CONTACTO",
-    "title": "Hablemos",
+    "title": "[Hablemos]",
     "cardTitle": "Conectemos",
     "cardBody": "Estoy buscando activamente oportunidades como Ingeniero de Software, en Uruguay o remoto en husos horarios compatibles con UTC-3 (EE. UU. y Sudamérica). Si querés hablar sobre un rol, no dudes en escribirme.",
     "links": {
@@ -212,7 +136,7 @@
       "messageLabel": "Tu mensaje",
       "messagePlaceholder": "Tu mensaje",
       "sendButton": "Enviar mensaje",
-      "note": "Al enviar, es posible que se abra tu cliente de correo.",
+      "note": "Esto me envía un correo.",
       "errors": {
         "missingFields": "Por favor completa todos los campos.",
         "invalidEmail": "Por favor ingresa un correo válido.",
@@ -224,7 +148,6 @@
       }
     }
   },
-
   "Footer": {
     "subtitle": "Ingeniero de Software enfocado en sistemas confiables, arquitectura limpia y fundamentos de Ciencias de la Computación.",
     "credits": "Diseñado de forma informal en Figma y programado en Visual Studio Code por mí. Construido con Next.js y Tailwind CSS, desplegado con Vercel.",
@@ -235,7 +158,10 @@
     }
   },
   "ChatWidget": {
-    "fab": { "open": "Chat", "close": "Cerrar" },
+    "fab": {
+      "open": "Chat",
+      "close": "Cerrar"
+    },
     "aria": {
       "openChat": "Abrir chat",
       "closeChat": "Cerrar chat",
@@ -262,7 +188,9 @@
         "¿Cómo puedo contactarte?"
       ]
     },
-    "scrollToBottom": { "label": "Ir al final ↓" },
+    "scrollToBottom": {
+      "label": "Ir al final ↓"
+    },
     "rateLimit": "Por ahora alcanzaste el límite de preguntas. Contactá a Mathias si tenés más consultas.",
     "errors": {
       "noResponse": "Perdón — no recibí respuesta. Probá de nuevo.",

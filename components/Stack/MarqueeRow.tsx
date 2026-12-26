@@ -81,7 +81,7 @@ export default function MarqueeRow({
           "will-change-transform transform-gpu",
           "motion-reduce:animate-none",
           "select-none",
-          "cursor-pointer",
+          "cursor-(--cursor-link)",
           "touch-pan-y",
           animClass,
         ].join(" ")}

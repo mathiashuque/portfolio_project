@@ -1,5 +1,7 @@
 export type Project = {
   name: string;
+  /** Background behind the screenshot. */
+  color: string;
   descriptionKey: string;
   tech: string[];
   link: string;

@@ -10,17 +10,17 @@ export function TypingIndicator() {
   return (
     <div className="flex items-center gap-1">
       <motion.span
-        className="h-2 w-2 rounded-full bg-white/60"
+        className="h-2 w-2 rounded-full bg-text/60"
         animate={{ opacity: [0.25, 1, 0.25], y: [0, -2, 0] }}
         transition={dotTransition}
       />
       <motion.span
-        className="h-2 w-2 rounded-full bg-white/60"
+        className="h-2 w-2 rounded-full bg-text/60"
         animate={{ opacity: [0.25, 1, 0.25], y: [0, -2, 0] }}
         transition={{ ...dotTransition, delay: 0.15 }}
       />
       <motion.span
-        className="h-2 w-2 rounded-full bg-white/60"
+        className="h-2 w-2 rounded-full bg-text/60"
         animate={{ opacity: [0.25, 1, 0.25], y: [0, -2, 0] }}
         transition={{ ...dotTransition, delay: 0.3 }}
       />

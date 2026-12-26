@@ -103,11 +103,11 @@ export default function MobileMenu({
                     aria-current={isActive ? "page" : undefined}
                     className={[
                       "inline-flex items-center w-fit rounded-full px-3 py-2",
-                      "text-sm font-medium transition-all duration-200",
-                      "hover:bg-slate-900/10 dark:hover:bg-white/10",
+                      "text-lg font-medium transition-all duration-200",
+                      "hover:bg-border/10",
                       isActive
-                        ? "text-slate-900 dark:text-white bg-slate-900/10 dark:bg-white/10"
-                        : "text-slate-700 dark:text-white/80",
+                        ? "text-accent-ink bg-accent/10 ring-1 ring-accent/35"
+                        : "text-muted",
                     ].join(" ")}
                   >
                     {t(l.key)}
