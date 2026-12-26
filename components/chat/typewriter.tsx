@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { parseLinks, renderSegments } from "./linkify";
 
 type TypewriterProps = {
   text: string;
@@ -18,7 +19,15 @@ export default function Typewriter({
   className = "",
   onDone,
 }: TypewriterProps) {
-  const [shown, setShown] = useState(start ? "" : text);
+  // Typing advances over what is visible: link syntax and URLs behind a label
+  // are not characters to type, and ** markers are dropped.
+  const segments = useMemo(
+    () => parseLinks(text.replace(/\*\*([^*\n]+)\*\*/g, "$1")),
+    [text],
+  );
+  const plain = segments.map((segment) => segment.text).join("");
+
+  const [shown, setShown] = useState(start ? 0 : plain.length);
   const iRef = useRef(0);
   const timerRef = useRef<number | null>(null);
   const doneRef = useRef(false);
@@ -44,12 +53,12 @@ export default function Typewriter({
       doneRef.current = true;
 
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setShown(text);
+      setShown(plain.length);
       return;
     }
 
     if (reducedMotion) {
-      setShown(text);
+      setShown(plain.length);
       onDoneRef.current?.();
       return;
     }
@@ -61,13 +70,13 @@ export default function Typewriter({
 
     doneRef.current = false;
     iRef.current = 0;
-    setShown("");
+    setShown(0);
 
     timerRef.current = window.setInterval(() => {
       iRef.current += 1;
-      setShown(text.slice(0, iRef.current));
+      setShown(iRef.current);
 
-      if (iRef.current >= text.length) {
+      if (iRef.current >= plain.length) {
         if (timerRef.current) {
           window.clearInterval(timerRef.current);
           timerRef.current = null;
@@ -85,16 +94,17 @@ export default function Typewriter({
         timerRef.current = null;
       }
     };
-  }, [start, text, stepMs, reducedMotion]); // ✅ removed onDone
+  }, [start, plain, stepMs, reducedMotion]); // ✅ removed onDone
 
-  const isDone = shown.length >= text.length;
+  const isDone = shown >= plain.length;
 
   return (
     <div className={className}>
-      <span className="sr-only">{text}</span>
+      {/* Screen readers get the whole reply at once, not letter by letter. */}
+      {!isDone && <span className="sr-only">{plain}</span>}
 
-      <span aria-hidden="true" className="whitespace-pre-wrap wrap-anywhere">
-        {shown}
+      <span aria-hidden={!isDone} className="whitespace-pre-wrap wrap-anywhere">
+        {renderSegments(segments, shown)}
         {start && !isDone && (
           <motion.span
             aria-hidden="true"
