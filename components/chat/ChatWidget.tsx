@@ -139,7 +139,7 @@ export default function ChatWidget(props: ChatWidgetProps) {
               />
 
               {chat.messages.length <= 1 && (
-                <div className="border-t border-white/10 bg-zinc-950/80 px-4 py-3 backdrop-blur">
+                <div className="border-t border-border/15 bg-bg/80 px-4 py-3 backdrop-blur">
                   <ChatSuggestions
                     suggestions={suggestions}
                     onPick={handleSuggestion}

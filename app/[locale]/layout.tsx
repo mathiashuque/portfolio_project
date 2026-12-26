@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { STIX_Two_Text } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
@@ -14,10 +14,10 @@ import {
 } from "@/lib/site";
 import "../globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const stix = STIX_Two_Text({
+  variable: "--font-stix",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const viewport: Viewport = {
@@ -175,17 +175,11 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html
-      lang={locale}
-      className="snap-y snap-mandatory motion-reduce:snap-none"
-      suppressHydrationWarning
-    >
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <ThemeInitScript nonce={nonce} />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${stix.variable} antialiased`}>
         <script
           id="structured-data"
           type="application/ld+json"

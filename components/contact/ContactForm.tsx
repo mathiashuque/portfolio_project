@@ -77,7 +77,7 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-border/10 bg-input px-4 py-2.5 text-sm text-text shadow-sm outline-none transition " +
+    "w-full rounded-xl border border-border/10 bg-input px-4 py-2.5 text-base text-text shadow-sm outline-none transition " +
     "placeholder:text-faint/70 focus:border-accent/40 focus:ring-4 focus:ring-accent/20";
 
   return (
@@ -119,10 +119,14 @@ export default function ContactForm() {
         />
 
         <div className="space-y-1.5">
-          <label className="text-sm font-medium text-muted/90">
+          <label
+            htmlFor="contact-message"
+            className="text-base font-medium text-muted/90"
+          >
             {t("messageLabel")}
           </label>
           <textarea
+            id="contact-message"
             value={form.message}
             onChange={(e) => updateField("message", e.target.value)}
             placeholder={t("messagePlaceholder")}
@@ -134,7 +138,7 @@ export default function ContactForm() {
         {status.state !== "idle" && (
           <div
             className={[
-              "flex items-start gap-2 rounded-xl border px-4 py-2.5 text-sm",
+              "flex items-start gap-2 rounded-xl border px-4 py-2.5 text-base",
               status.state === "success"
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                 : "border-rose-200 bg-rose-50 text-rose-800",
@@ -154,8 +158,8 @@ export default function ContactForm() {
           type="submit"
           className="
             mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl
-            bg-linear-to-r from-accent to-pink-500 px-5 py-3 text-sm font-semibold
-            text-white shadow-sm transition hover:opacity-95
+            bg-linear-to-r from-accent to-pink-500 px-5 py-3 text-base font-semibold
+            text-slate-950 shadow-sm transition hover:opacity-95
             focus:outline-none focus:ring-4 focus:ring-accent/25
           "
         >
@@ -163,7 +167,7 @@ export default function ContactForm() {
           {t("sendButton")}
         </button>
 
-        <p className="text-center text-xs text-faint/90">{t("note")}</p>
+        <p className="text-center text-sm text-faint/90">{t("note")}</p>
       </form>
     </div>
   );

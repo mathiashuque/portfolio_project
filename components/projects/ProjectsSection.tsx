@@ -1,20 +1,23 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Reveal from "@/components/Reveal";
+import SectionHeader from "@/components/SectionHeader";
 import ProjectGrid from "./ProjectGrid";
-import ProjectsHeader from "./ProjectsHeader";
 import FeaturedProject from "./FeaturedProject";
 import { FEATURED_PROJECT, PROJECTS } from "./data";
 
 export default function ProjectsSection() {
+  const t = useTranslations("Projects.header");
+
   return (
     <section
       id="projects"
-      className="min-h-dvh snap-start snap-always px-6 max-w-7xl 2xl:max-w-360 mx-auto scroll-mt-32 mb-10"
+      className="min-h-dvh px-6 max-w-7xl 2xl:max-w-360 mx-auto scroll-mt-28 mb-24"
     >
       {/* Header */}
       <Reveal duration={0.9} offset={50}>
-        <ProjectsHeader />
+        <SectionHeader title={t("title")} subtitle={t("subtitle")} />
       </Reveal>
 
       {/* Featured project */}

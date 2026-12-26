@@ -17,8 +17,8 @@ type RevealProps = {
 };
 
 /**
- * Entrada de sección estándar: aparece al entrar en el viewport y vuelve a su
- * estado inicial al salir. Reemplaza el patrón `useState(inView)` +
+ * Entrada de sección estándar: aparece la primera vez que entra en el
+ * viewport. Reemplaza el patrón `useState(inView)` +
  * `onViewportEnter/Leave` que cada sección repetía.
  */
 export default function Reveal({
@@ -37,7 +37,7 @@ export default function Reveal({
       className={className}
       initial={hidden}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ amount: 0.1 }}
+      viewport={{ amount: 0.1, once: true }}
       transition={{ duration, delay, ease: EASE }}
     >
       {children}

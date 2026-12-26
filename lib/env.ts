@@ -3,6 +3,7 @@ export const ENV = {
   contactFromEmail: "CONTACT_FROM_EMAIL",
   healthcheckToken: "HEALTHCHECK_TOKEN",
   openaiApiKey: "OPENAI_API_KEY",
+  openaiModel: "OPENAI_MODEL",
   resendApiKey: "RESEND_API_KEY",
 } as const;
 

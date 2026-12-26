@@ -27,6 +27,13 @@ export default function TypingParagraph({ text, start }: TypingParagraphProps) {
     startedRef.current = true;
     count.set(0);
 
+    // Read here and not with useReducedMotion(): the server cannot know it, and
+    // a different first render makes React rebuild <html> without the theme.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      count.set(text.length);
+      return;
+    }
+
     const charsPerSecond = 30;
     const duration = text.length / charsPerSecond;
 
@@ -39,9 +46,9 @@ export default function TypingParagraph({ text, start }: TypingParagraphProps) {
   }, [start, count, text.length]);
 
   return (
-    <div className="mt-5 sm:mt-6 max-w-2xl mx-auto lg:mx-0 relative">
+    <div className="mx-auto mt-5 max-w-4xl sm:mt-6 relative">
       {/* SEO + accessibility: real text present without relying on JS */}
-      <p className="text-muted text-base sm:text-xl">
+      <p className="text-muted text-lg sm:text-2xl/normal">
         <span className="sr-only">{text}</span>
 
         {/* Visual typing overlay */}

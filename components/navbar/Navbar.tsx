@@ -39,7 +39,7 @@ export default function Navbar() {
   // Close mobile menu on desktop
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 768) setOpen(false);
+      if (window.innerWidth >= 1024) setOpen(false);
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -115,8 +115,8 @@ export default function Navbar() {
     sticky top-0 z-50 transition-all duration-200
     ${
       scrolled
-        ? "bg-bg/50 backdrop-blur-md border-b border-border/10"
-        : "bg-bg border-transparent"
+        ? "bg-bg/85 backdrop-blur-md border-b border-border/10"
+        : "border-b border-transparent"
     }
     text-text
   `;
@@ -125,7 +125,7 @@ export default function Navbar() {
     <nav ref={navRef} className={navClass}>
       <div className="max-w-7xl 2xl:max-w-360 mx-auto px-6 py-5 relative flex items-center">
         {/* Left */}
-        <div className="font-bold text-2xl leading-tight tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+        <div className="font-bold text-2xl leading-tight tracking-tight text-text whitespace-nowrap">
           Mathias Huque
         </div>
 
@@ -152,9 +152,8 @@ export default function Navbar() {
           className="
     lg:hidden ml-auto
     inline-flex items-center justify-center rounded-md p-2
-    text-slate-700 hover:text-slate-900 hover:bg-slate-900/10
+    text-muted hover:text-text hover:bg-border/10
     transition-all duration-200 hover:scale-105
-    dark:text-white/80 dark:hover:text-white dark:hover:bg-white/10
   "
           aria-label={t("aria.toggleMenu")}
           aria-expanded={open}
