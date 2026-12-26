@@ -1,24 +1,27 @@
 import React from "react";
 
-export function renderWithLinks(text: string) {
-  const urlRegex = /((?:https?:\/\/|www\.)[^\s]+)/g;
-  const parts = text.split(urlRegex);
+// The odd-indexed parts of a split are the captured links: a Markdown link
+// ([label](url), which the model often writes) or a bare URL.
+const LINK_RE =
+  /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|(?:https?:\/\/|www\.)[^\s]*[^\s.,;:!?)\]])/g;
+const MARKDOWN_LINK_RE = /^\[([^\]]+)\]\((.+)\)$/;
 
-  return parts.map((part, i) => {
-    if (urlRegex.test(part)) {
-      const href = part.startsWith("http") ? part : `https://${part}`;
-      return (
-        <a
-          key={i}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline text-accent-ink hover:no-underline break-all"
-        >
-          {part}
-        </a>
-      );
-    }
-    return <span key={i}>{part}</span>;
+export function renderWithLinks(text: string) {
+  return text.split(LINK_RE).map((part, i) => {
+    if (i % 2 === 0) return <span key={i}>{part}</span>;
+
+    const [, label = part, url = part] = MARKDOWN_LINK_RE.exec(part) ?? [];
+    const href = url.startsWith("http") ? url : `https://${url}`;
+    return (
+      <a
+        key={i}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline text-accent-ink hover:no-underline break-all"
+      >
+        {label}
+      </a>
+    );
   });
 }
