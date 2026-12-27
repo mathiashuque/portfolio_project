@@ -90,13 +90,10 @@ Fast, responsive UI with clean structure
 Showcases projects, experience, and contact information
 Live https://www.mathiashuque.dev
 
-Algorithm Visualizer — built with React, TypeScript, and Tailwind CSS
-Interactive tool to explore how common algorithms work step by step
-Live https://algoviz.mathiashuque.dev/
-
-ML Playground — built with Next.js, TypeScript, and Tailwind CSS
-Interactive lab for exploring machine learning concepts hands-on
-Live https://ml-playground.mathiashuque.dev/en
+Algorithms Playground — built with Next.js, TypeScript, and Tailwind CSS
+Bilingual interactive lab with 19 demos: sorting, pathfinding, and graph algorithms played step by step with pseudocode, plus machine learning (linear and logistic regression, KNN, decision trees, K-Means, TF-IDF), all implemented from scratch
+Joins two earlier projects, Algorithm Visualizer and ML Playground, into one site
+Live https://algorithms-playground.mathiashuque.dev/
 
 FavForge — built with Next.js, TypeScript, and Tailwind CSS
 Favicon generator that previews a logo across browser tabs, search results, and mobile home screens, then exports a validated, ready-to-ship favicon package (ICO, PNG icons, web manifest, setup instructions)
