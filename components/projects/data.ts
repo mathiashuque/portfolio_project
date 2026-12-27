@@ -31,7 +31,7 @@ export const PROJECTS: Project[] = [
     descriptionKey: "hireflow",
     tech: [".NET", "Next.js", "PostgreSQL", "Docker"],
     link: "https://hireflow.mathiashuque.dev/",
-    image: "/projects/hireflow.svg",
+    image: "/projects/hireflow.webp",
   },
   {
     name: "Algorithms Playground",
