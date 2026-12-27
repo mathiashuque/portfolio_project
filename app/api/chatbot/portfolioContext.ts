@@ -34,7 +34,7 @@ Actively seeking opportunities and open to contact regarding internships, junior
 
 Education
 
-Systems Engineering — Universidad ORT Uruguay (Bachelor in Software Engineering awarded January 2026; currently completing degree, expected to graduate as Systems Engineer in March 2027)
+Systems Engineering — Universidad ORT Uruguay (Bachelor in Software Engineering awarded January 2026; currently completing degree, expected to graduate as Systems Engineer in April 2027)
 
 Strong foundations in software engineering, algorithms, data structures, databases, and systems.
 
@@ -90,17 +90,10 @@ Fast, responsive UI with clean structure
 Showcases projects, experience, and contact information
 Live https://www.mathiashuque.dev
 
-Algorithm Visualizer — built with React, TypeScript, and Tailwind CSS
-Interactive tool to explore how common algorithms work step by step
-Live https://algoviz.mathiashuque.dev/
-
-Interview Forge — built with React, TypeScript, and Tailwind CSS
-Practice technical interviews with real questions
-Live https://interview-forge.mathiashuque.dev/
-
-ML Playground — built with Next.js, TypeScript, and Tailwind CSS
-Interactive lab for exploring machine learning concepts hands-on
-Live https://ml-playground.mathiashuque.dev/en
+Algorithms Playground — built with Next.js, TypeScript, and Tailwind CSS
+Bilingual interactive lab with 19 demos: sorting, pathfinding, and graph algorithms played step by step with pseudocode, plus machine learning (linear and logistic regression, KNN, decision trees, K-Means, TF-IDF), all implemented from scratch
+Joins two earlier projects, Algorithm Visualizer and ML Playground, into one site
+Live https://algorithms-playground.mathiashuque.dev/
 
 FavForge — built with Next.js, TypeScript, and Tailwind CSS
 Favicon generator that previews a logo across browser tabs, search results, and mobile home screens, then exports a validated, ready-to-ship favicon package (ICO, PNG icons, web manifest, setup instructions)

@@ -65,8 +65,8 @@
         "role": "Assistant Professor",
         "focus": "Data Structures and Algorithms",
         "organization": "Universidad ORT Uruguay",
-        "period": "March 2025 – December 2025",
-        "duration": "9 months",
+        "period": "March 2025 – February 2026",
+        "duration": "11 months",
         "location": "Montevideo, Uruguay",
         "modality": "Hybrid",
         "badgeLabel": "Temporary",
@@ -99,9 +99,7 @@
       "Self-hosted observability"
     ],
     "hireflow": "Multi-tenant hiring tracker with real workspace isolation, role-based authorization, and a secure, consistent API.",
-    "algorithmVisualizer": "Step-by-step visualizations of core algorithms and data structures.",
-    "interviewForge": "Practice interviews with real questions",
-    "mlPlayground": "Interactive lab for exploring machine learning",
+    "algorithmsPlayground": "Step-by-step lab for sorting, pathfinding, graph, and machine learning algorithms, built from scratch.",
     "favForge": "Favicon generator with live previews and export packages",
     "myPdf": "Client-side PDF conversion plus server-side merge and split — no account or file storage.",
     "docuLens": "Typed, evidence-backed PDF analysis — a LangGraph pipeline classifies and routes documents, validates every citation against the source before it's shown."
