@@ -34,7 +34,7 @@ Actively seeking opportunities and open to contact regarding internships, junior
 
 Education
 
-Systems Engineering — Universidad ORT Uruguay (Bachelor in Software Engineering awarded January 2026; currently completing degree, expected to graduate as Systems Engineer in March 2027)
+Systems Engineering — Universidad ORT Uruguay (Bachelor in Software Engineering awarded January 2026; currently completing degree, expected to graduate as Systems Engineer in April 2027)
 
 Strong foundations in software engineering, algorithms, data structures, databases, and systems.
 
